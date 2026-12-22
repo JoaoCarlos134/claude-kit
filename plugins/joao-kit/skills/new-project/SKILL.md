@@ -34,6 +34,10 @@ Fill in, short and factual:
 - **Decisions**: a dated log, each with the reason and what was rejected. This is the most valuable section
   later - "decided by ear after comparing six variants" saves a whole session of re-litigating.
 
+Then **ROADMAP.md** (start from `templates/ROADMAP.md`): one board with the same sections, markers, priorities and
+numbered IDs as my other projects, and the only list of what is open. In a project that already has a roadmap, put the
+board on top, keep the old text below as history, and point its open items to their IDs.
+
 ## 3. Tests from day one
 
 - Pick the standard runner (pytest, vitest...) and add one real test of the first real behaviour, not a

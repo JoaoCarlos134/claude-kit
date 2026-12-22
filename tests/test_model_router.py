@@ -10,6 +10,15 @@ import model_router
 import model_state
 
 
+@pytest.mark.parametrize("model, keeps", [
+    ("claude-opus-5-6", True), ("claude-sonnet-5-6", True), ("claude-opus-5-5", True), ("claude-haiku-5-5", True),
+    ("claude-fable-5-1", True), ("opus", True), ("claude-opus-5", False), ("claude-fable-5", False),
+    ("claude-opus-4-8", False), ("claude-haiku-4-5-20251001", False), ("claude-opus-5-20260101", False), (None, False),
+])
+def test_effort_change_keeps_the_cache_from_these_versions_on(model, keeps):
+    assert model_router.effort_keeps_cache(model) is keeps
+
+
 @pytest.mark.parametrize("prompt, tier", [
     ("rename the variable foo to bar in all files", "chore"),
     ("fix the typo in the README", "chore"),

@@ -6,7 +6,7 @@ Used two ways:
   into its prompt. As a script it always exits 0 and prints `state=missing ...` when it can't tell,
   because a failing command would abort the skill.
 
-Prices are list prices per million tokens from the claude-api skill (cached 2026-11-03). On a Claude
+Prices are list prices per million tokens from the pricing page (checked 2026-12-21). On a Claude
 subscription they are usage-limit units rather than dollars; the ratios between models still hold.
 When models or prices change, update PRICES here and the table in skills/pick-model/SKILL.md together.
 """
@@ -24,8 +24,8 @@ TAIL_BYTES = 4_000_000  # transcripts grow to many MB; the last response is near
 # family -> (input, output, cache read) in USD per million tokens, current generation
 PRICES = {
     "haiku": (0.10, 0.50, 0.01),  # Haiku 5.5, prompts up to 100K tokens; cache read assumed 10%
-    "sonnet": (2.00, 10.00, 0.10),  # Sonnet 5.5
-    "opus": (4.00, 20.00, 0.20),  # Opus 5.5
+    "sonnet": (2.00, 10.00, 0.10),  # Sonnet 5.5 and 5.6
+    "opus": (4.00, 20.00, 0.20),  # Opus 5.5 and 5.6
     "fable": (8.00, 40.00, 0.20),  # Fable 5.2
 }
 FAMILY_RANK = {"haiku": 0, "sonnet": 1, "opus": 2, "fable": 3}

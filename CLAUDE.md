@@ -3,7 +3,7 @@
 My personal base for Claude Code: a plugin marketplace with one plugin, `joao-kit` (agents, skills, hooks),
 plus the global CLAUDE.md and settings every machine gets. README.md has the piece-by-piece table.
 
-**Status (2026-11-13): active.** joao-kit 0.3.0 replaces the router's keyword regexes with a scored classifier
+**Status (2026-12-22): active, joao-kit 0.3.1; the home PC still runs 0.1.0 (KIT-01).** **Tracker:** `ROADMAP.md`. joao-kit 0.3.0 (2026-11-13) replaces the router's keyword regexes with a scored classifier
 measured on a labeled corpus (`tests/router_corpus`).
 
 ## Commands
@@ -34,11 +34,21 @@ to `~/.claude/CLAUDE.md` by hand or by the NEW_MACHINE.md prompt.
 - Tests use real temporary git repos and fake transcripts, never the user's own `~/.claude`.
 - Only things true for a project I haven't started yet go here (README "Rule for adding things").
 - Model names, prices and cache facts must change together in: `PRICES` / `LONG_INPUT` in
-  `hooks/model_state.py`, `effort_keeps_cache` in `hooks/model_router.py`, the Costs and effort sections of
+  `hooks/model_state.py`, `EFFORT_KEEPS_CACHE_FROM` in `hooks/model_router.py`, `modelSettings` in `global/settings.json`, the Costs and effort sections of
   `skills/pick-model/SKILL.md`, the agent descriptions, and README's table.
 - Hooks need Python 3.11+ (CI runs 3.11 and 3.12 on Linux and Windows).
 
 ## Decisions (newest first)
+
+- **2026-12-22 — Aligned with Anthropic's guide for Opus 5.6, without pasting its prompts.** Why: the guide says its sample
+  texts are for apps that call the API, and that Claude Code already builds its own. What did apply: medium is the
+  starting effort (Opus 5.6 was going to inherit "high" from 5.5, and a level is not the same amount of thinking on both),
+  the 5.6 models are known to the router, `sonnet-worker` finishes the part inside its brief instead of stopping, and the
+  global file says when to finish without asking. `global/settings.json` also gives each current model the full 1M window:
+  a model without its own entry compacts at about 400K, which cut a long session short on 2026-12-21. `opus-thinker` stays
+  at high as the one exception, because it is called only for the hard step; KIT-09 tests that. Rejected: adding the
+  guide's progress, research and writing texts "just in case" (each costs tokens and the guide says to add them only
+  after seeing the behaviour).
 
 - **2026-11-13 — Router 0.3.0: a scored classifier that stays silent when unsure; no model call, no
   fallback note.** Measured on 652 labeled prompts (`tests/router_corpus`); `blind2.jsonl` (100 prompts by
@@ -113,12 +123,4 @@ to `~/.claude/CLAUDE.md` by hand or by the NEW_MACHINE.md prompt.
 
 ## Where to continue
 
-- Token savings bigger than routing, not built yet: a cold-cache hint (idle past the cache TTL is when
-  `/clear`, `/compact` or a model switch costs nothing extra), a context-size hint, pinning a model on
-  work-reviewer (it inherits the session's, Fable included), cost per call in the status line, trimming
-  MCP connectors per project. I'm on a subscription plan, so measure them as share of the usage limit.
-- After pushing: update the plugin on each machine and restart, then watch a few sessions. Check that the
-  router's hints are right (false positives -> adjust `router_classifier.py`, add the prompt to the corpus) and that the
-  agents' reports are good enough to save tokens overall.
-- Consider adding "Model hints" lines to the CLAUDE.md of prosumer and Loom (the projects with the clearest
-  deep-vs-chore split).
+The board in `ROADMAP.md`. Start with KIT-01.

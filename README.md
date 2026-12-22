@@ -24,6 +24,7 @@ explained it to Claude at least twice. Project-specific skills and rules stay in
 | `hooks/freshness_check.py` | At session start, fetches and warns (Claude and you) when the repo - or each repo in a folder of repos - is behind, ahead, diverged or unlinked from GitHub, and lists branches whose work is not on main yet, so it isn't done twice. Read-only; silent when all is in sync and merged. |
 | `tests/router_corpus/` | 652 labeled prompts and `router_eval.py`, which scores the classifier (`python tests/router_corpus/router_eval.py --errors`). `blind*.jsonl` were written by other models that never saw the classifier. |
 | `templates/CLAUDE.md` | Starting CLAUDE.md for a project. |
+| `templates/ROADMAP.md` | Starting board: what is open, with IDs and priorities, in the same shape for every project. |
 | `global/CLAUDE.md` | My instructions for all projects -> `~/.claude/CLAUDE.md`. |
 | `global/settings.json` | My Claude Code settings (default Sonnet 5.5 at medium effort - Opus comes in through the router and `opus-thinker` - auto mode and its environment rules, this marketplace and plugin) -> merge into `~/.claude/settings.json`. Machine-specific entries (paths to one work repo) are left out on purpose. |
 | `git/setup-identity.sh` | Git config so *my own* commits (not only Claude's) use the personal identity in every repo of my account. |

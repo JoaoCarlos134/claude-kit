@@ -19,7 +19,7 @@ from the session's makes that turn a model switch, and the whole conversation is
 
 ## The rule: route the work, don't move the session
 
-Sessions start on Sonnet 5.5 at medium effort (global settings). Most work fits there. Opus comes in for
+Sessions start on Sonnet 5.6 at medium effort (global settings). Most work fits there. Opus comes in for
 the hard step through `opus-thinker`, or for a whole session that will be deep all through (`/model
 opus` at the start costs nothing extra).
 
@@ -27,8 +27,8 @@ A session can't change its own model. Hooks can't set it, and the desktop app re
 re-prices its own turns. What saves tokens is putting each piece of work on the cheapest setup that does
 it well. From cheapest to costliest:
 
-1. **Do it here at another effort**: `/effort low|medium|high`. On Opus 5.5, Sonnet 5.5, Haiku 5.5 and
-   Fable 5.1+ (subscription or API key), Claude Code changes effort without losing the cache. Effort sets
+1. **Do it here at another effort**: `/effort low|medium|high`. On Opus and Sonnet from 5.5 on, Haiku 5.5 and
+   Fable from 5.1 on (subscription or API key), Claude Code changes effort without losing the cache. Effort sets
    how much the model thinks and writes (output tokens), not how much it reads.
 2. **Delegate to an agent pinned to a model.** Every tool call in a long session re-reads its whole
    context: at 150k tokens on Opus, that's about $0.03 per call before any output. An agent starts small
@@ -38,8 +38,8 @@ it well. From cheapest to costliest:
    this session (recent requests, files edited, git status). So it starts with the project's memory
    without the price of this session's full context.
    - `joao-kit:haiku-worker` (Haiku 5.5, low): chores
-   - `joao-kit:sonnet-worker` (Sonnet 5.5, medium): standard implementation with its test
-   - `joao-kit:opus-thinker` (Opus 5.5, high, read-only): diagnosis, plan, methodology or security check
+   - `joao-kit:sonnet-worker` (Sonnet 5.6, medium): standard implementation with its test
+   - `joao-kit:opus-thinker` (Opus 5.6, high, read-only): diagnosis, plan, methodology or security check
      asked from a Sonnet or Haiku session
    - Broad read-only searches: the built-in `Explore` agent with `model: haiku`.
 
@@ -63,31 +63,34 @@ Check the project's CLAUDE.md for a "Model hints" line first; it overrides this 
 | Tier | Runs best on | Typical in my projects |
 |---|---|---|
 | Chore | Haiku 5.5 low (`haiku-worker`) | rename across files, PT<->EN translation of docs, reformat tables, bump versions or dates, extract fields from JSON/CSV/PDF text, regex, list or summarise files, update a status line in CLAUDE.md or ROADMAP |
-| Standard | Sonnet 5.5 medium (`sonnet-worker` from Opus) | single-module bug fix with its test (academic-search CLI, a news_radio stage), Streamlit page (Keyword_map), React component (git_profile), scripts, docs, review of a small diff |
-| Deep | Opus 5.5 high (`opus-thinker` from Sonnet) | forecasting methodology and leakage checks (prosumer), benchmark design, thesis/TCC argument, reconciling diverged lines (Loom), architecture, security, 3+ file refactors, intermittent bugs |
+| Standard | Sonnet 5.6 medium (`sonnet-worker` from Opus) | single-module bug fix with its test (academic-search CLI, a news_radio stage), Streamlit page (Keyword_map), React component (git_profile), scripts, docs, review of a small diff |
+| Deep | Opus 5.6 high (`opus-thinker` from Sonnet) | forecasting methodology and leakage checks (prosumer), benchmark design, thesis/TCC argument, reconciling diverged lines (Loom), architecture, security, 3+ file refactors, intermittent bugs |
 | Boulder | Fable 5.2 high, for the whole session | multi-day work with a large live context and sustained ambiguity, e.g. a full release build; or Opus high already failed at it once |
 
 Go up one tier (one at most) when the task touches money, secrets or personal data, is hard to undo
 (migrations, deletes, publishing), has no tests to catch mistakes, already failed once, or feeds a number
 or claim that will be published. Go down when the spec is exact, tests cover it, and it's repetitive.
 
-Effort per model:
-- Haiku 5.5: low, or medium for longer chains.
-- Sonnet 5.5: low for lookups and chat, medium for agentic coding, high for tricky work. Don't push Sonnet
-  to xhigh or max; past high, Opus 5.5 at twice the price gives more for each token.
-- Opus 5.5: medium for routine work, high for real reasoning, xhigh for long hard agentic coding, max rarely.
-- Fable 5.2: start at high; use xhigh only where it has shown a gain.
+Effort: start every model at medium, its default, and move on evidence. Raise it when medium missed something on this
+kind of task; lower it when the answers are fine and slow. A level on Opus 5.6 does not think as much as the same level
+did on 5.5, so old habits do not carry over.
+- Haiku 5.5: low for fixed chores, medium for longer chains.
+- Sonnet 5.6: low for lookups and chat, medium for agentic coding, high for tricky work. Past high, Opus 5.6 at twice
+  the price gives more for each token.
+- Opus 5.6: medium first, for coding too; high for diagnosis, methodology and numbers that will be published; xhigh for
+  long, hard agentic work where high fell short; max rarely.
+- Fable 5.2: medium or high; xhigh only where it has shown a gain.
 
 ## Costs
 
-List prices per million tokens, input / output / cache read (claude-api skill, cached 2026-11-03). All
-four models have a 1M-token context.
+List prices per million tokens, input / output / cache read (pricing page, 2026-12-21; Opus and
+Sonnet 5.5 cost the same as 5.6). All four models have a 1M-token context.
 
 | Model | In | Out | Cache read |
 |---|---|---|---|
 | Haiku 5.5 | $0.10 | $0.50 | ~$0.01 (prompts up to 100K; $0.50 / $2.50 beyond) |
-| Sonnet 5.5 | $2 | $10 | $0.10 |
-| Opus 5.5 | $4 | $20 | $0.20 |
+| Sonnet 5.6 | $2 | $10 | $0.10 |
+| Opus 5.6 | $4 | $20 | $0.20 |
 | Fable 5.2 | $8 | $40 | $0.20 |
 
 Cache writes cost 1.25x input on the 5-minute TTL, or 2x on the 1-hour TTL (a subscription's main
@@ -102,7 +105,7 @@ conversation). On a subscription these are usage-limit units, not dollars, but t
 
 ```
 Verdict: Stay | Effort -> X | Delegate -> agent | New session (model) | Switch -> model
-Now: Opus 5.5 · xhigh · 165k context · cache 96%
+Now: Opus 5.6 · xhigh · 165k context · cache 96%
 Fit: <tier> - <one line on why>
 Cost: <"effort change keeps the cache" | "agent: own small cache, parent untouched" | "switch re-caches ~$X">
 Plan: <e.g. "haiku-worker renames across 14 files; I review the diff here">

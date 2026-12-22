@@ -37,6 +37,8 @@ except Exception:  # a half-updated plugin must not break the user's prompt
 REPEAT_AFTER = 15
 BIG_CONTEXT = 40_000  # below this, doing standard work in place costs little; don't push delegation
 
+EFFORT_KEEPS_CACHE_FROM = {"opus": (5, 5), "sonnet": (5, 5), "haiku": (5, 5), "fable": (5, 1)}
+
 
 def classify(prompt):
     """(tier, signals) with tier in chore/standard/deep, or (None, []) when unclear."""
@@ -44,12 +46,14 @@ def classify(prompt):
 
 
 def effort_keeps_cache(model):
-    """Claude Code keeps the prompt cache across /effort changes only on the newest models
-    (Fable 5.1+, Opus 5.5, Sonnet 5.5, Haiku 5.5) with an API key or a subscription."""
+    """Claude Code keeps the prompt cache across /effort changes from these versions on, with an API key
+    or a subscription (code.claude.com/docs/en/prompt-caching, 2026-12-22)."""
     m = (model or "").lower()
     if m in ("opus", "sonnet", "haiku", "fable", "opusplan", "best"):
         return True  # aliases resolve to the newest model of the family
-    return bool(re.search(r"(opus|sonnet|haiku)-5-5|(fable|mythos)-5-[1-9]", m))
+    version = re.search(r"-(\d+)(?:-(\d{1,2}))?(?!\d)", m)
+    first = EFFORT_KEEPS_CACHE_FROM.get(family(m))
+    return bool(version and first and (int(version[1]), int(version[2] or 0)) >= first)
 
 
 def session_model(data, state):

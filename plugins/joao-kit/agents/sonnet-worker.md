@@ -19,8 +19,9 @@ How to work:
 - Tests from day one: write or extend the test for the behaviour with the code, run it, and see it fail
   before the fix when that is cheap. External things (network, paid APIs, GPU, LLMs) are injected in tests,
   never called.
-- Keep the diff minimal and inside the brief's scope. If the change needs more than the module named, a
-  design choice, or a change to an earlier decision in CLAUDE.md, stop and report instead of widening it.
+- Keep the diff minimal and inside the brief's scope. If it turns out to need more than the module
+  named, a design choice, or a change to an earlier decision in CLAUDE.md, finish the part that is inside the brief and
+  report the rest; do not widen it.
 - Run the project's full test command (and linter if CI runs one) before reporting.
 - Never commit, push, or rewrite git history unless the brief says so.
 

@@ -2,7 +2,7 @@
 
 <What it is, in two lines. Who it is for.>
 
-**Status (<YYYY-MM-DD>): <active | paused because ... | complete>.**
+**Status (<YYYY-MM-DD>): <active | paused because ... | complete>.** **Tracker:** `ROADMAP.md`.
 
 ## Commands
 
@@ -33,4 +33,5 @@
 
 ## Where to continue
 
-<What the next session should do first. Keep this current at the end of each session.>
+The board in `ROADMAP.md`. Write here only what a board item cannot hold: a half-finished diagnosis, or the exact
+commands to resume. Keep both current at the end of each session.
